@@ -26,37 +26,17 @@ import {
 const Footer = () => {
   const [year, setYear] = useState(new Date().getFullYear());
 
-  // Partner logos data - Replace these with your actual partner logos
-  const partnerLogos = [
-    { name: 'Nestlink', logo: '/nestlinkdark.png', url: 'https://nestlink.dev' },
-    { name: 'Old Mutual', logo: '/ics.png', url: 'https://www.nssf.or.ke' },
-    { name: 'Zamara', logo: '/partners/rba.png', url: 'https://www.rba.go.ke' },
-    { name: 'Stunbic', logo: '/partners/cma.png', url: 'https://www.cma.or.ke' },
-    { name: 'ICEA', logo: '/partners/icea.png', url: 'https://www.icealion.com' },
-  ];
 
   // Quick links
   const quickLinks = [
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
-    { name: 'Our Funds', href: '/funds' },
+    { name: 'Member Forms', href: '/memberform' },
     { name: 'Investment Plans', href: '/investments/investments' },
     { name: 'Member Portal', href: 'http://173.212.217.254:5050/' },
-    { name: 'Downloads', href: '/downloads' },
+    { name: 'News & Updates', href: '/news/latest' },
     { name: 'FAQs', href: '/faqs' },
     { name: 'Privacy Policy', href: '/privacy' },
-  ];
-
-  // Office locations
-  const officeLocations = [
-    {
-      name: 'Head Office',
-      address: 'Aviation House JKIA, Wing A',
-      poBox: 'Box. 30163 - 00100',
-      city: 'Nairobi',
-      phone: '+254 720 996 631'
-    },
-  
   ];
 
   // Social links
@@ -233,47 +213,6 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="space-y-6"
           >
-            <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-              <div className="p-2 bg-linear-to-br from-orange-500 to-orange-600 rounded-lg">
-                <MapPin className="w-6 h-6 text-white" />
-              </div>
-              Our Offices
-            </h3>
-
-            <div className="space-y-6">
-              {officeLocations.map((office, index) => (
-                <motion.div
-                  key={office.name}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className="p-4 rounded-xl bg-linear-to-br from-blue-900/50 to-blue-950/50 border border-blue-800/30 hover:border-orange-500/50 transition-all duration-300 group"
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h4 className="text-lg font-semibold text-white group-hover:text-orange-300 transition-colors duration-300">
-                        {office.name}
-                      </h4>
-                      <div className="space-y-2 mt-2">
-                        <p className="text-blue-200 text-sm">{office.address}</p>
-                        <p className="text-blue-200 text-sm">{office.poBox}</p>
-                        <p className="text-blue-200 text-sm">{office.city}</p>
-                        <a 
-                          href={`tel:${office.phone}`}
-                          className="text-orange-400 hover:text-orange-300 transition-colors duration-300 inline-flex items-center gap-1"
-                        >
-                          {office.phone}
-                          <Phone className="w-4 h-4" />
-                        </a>
-                      </div>
-                    </div>
-                    <div className="p-2 bg-linear-to-br from-blue-700 to-blue-800 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <ArrowRight className="w-5 h-5 text-white" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
 
             {/* Social Media */}
             <div className="pt-6 border-t border-blue-800/50">
@@ -306,51 +245,6 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="space-y-6"
           >
-            <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-              <div className="p-2 bg-linear-to-br from-blue-600 to-blue-700 rounded-lg">
-                <BarChart3 className="w-6 h-6 text-white" />
-              </div>
-              Partner Sites
-            </h3>
-
-            <div className="grid grid-cols-2 gap-4">
-              {partnerLogos.map((partner, index) => (
-                <motion.a
-                  key={partner.name}
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative p-4 rounded-xl bg-linear-to-br from-blue-900/50 to-blue-950/50 border border-blue-800/30 hover:border-orange-500 transition-all duration-300 flex items-center justify-center"
-                  whileHover={{ y: -5 }}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                >
-                  {/* Partner Logo Container */}
-                  <div className="relative w-full h-12">
-                    {/* This is where you'll add your partner logos */}
-                    <div className="w-full h-full flex items-center justify-center">
-                      {/* For demo - Replace with actual logos */}
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors duration-300">
-                          {partner.name}
-                        </div>
-                        <div className="text-xs text-blue-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          Click to visit
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-linear-to-br from-orange-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"></div>
-                  
-                  {/* Hover Icon */}
-                  <ExternalLink className="absolute top-2 right-2 w-4 h-4 text-orange-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </motion.a>
-              ))}
-            </div>
-
             {/* Statistics */}
             <div className="pt-6 border-t border-blue-800/50">
               <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">

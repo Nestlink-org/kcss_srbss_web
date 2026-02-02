@@ -263,11 +263,11 @@ const Header = () => {
               </div>
             </motion.div>
 
-            {/* MAIN NAVIGATION */}
+            {/* MAIN NAVIGATION - UPDATED LAYOUT */}
             <nav className="relative">
-              <div className="container mx-auto">
-                <div className="flex items-center justify-between h-16 px-6">
-                  {/* NAVIGATION LINKS */}
+              <div className="container mx-auto px-4 lg:px-6">
+                <div className="flex items-center justify-between h-16">
+                  {/* DESKTOP NAVIGATION LINKS - HIDDEN ON MOBILE */}
                   <div className="hidden lg:flex items-center gap-1 mx-auto" ref={dropdownRef}>
                     {navLinks.map((link) => (
                       <div key={link.name} className="relative">
@@ -383,8 +383,8 @@ const Header = () => {
                     ))}
                   </div>
 
-                  {/* ACTION BUTTONS */}
-                  <div className="hidden lg:flex items-center gap-2 pr-8">
+                  {/* DESKTOP ACTION BUTTONS - HIDDEN ON MOBILE */}
+                  <div className="hidden lg:flex items-center gap-2">
                     {/* Self Service Portal Button */}
                     <a href="http://173.212.217.254:5050/">
                       <motion.button
@@ -414,12 +414,12 @@ const Header = () => {
                     </Link>
                   </div>
 
-                  {/* MOBILE HAMBURGER BUTTON */}
+                  {/* MOBILE HAMBURGER BUTTON - ALWAYS ON FAR RIGHT */}
                   <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    className={`lg:hidden p-2.5 rounded-lg ${
+                    className={`lg:hidden ml-auto p-2.5 rounded-lg ${
                       isScrolled 
                         ? 'bg-linear-to-r from-blue-800/50 to-blue-700/50 hover:from-blue-800 hover:to-blue-700 border border-blue-600/50' 
                         : 'bg-linear-to-r from-blue-100 to-blue-200 hover:from-blue-200 hover:to-blue-300 border border-blue-300'

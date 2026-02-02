@@ -41,7 +41,7 @@ const Hero = () => {
         'Start your journey towards financial freedom with our trusted retirement benefits scheme. We provide expert guidance and innovative solutions for your retirement needs.',
       colorOverlay: 'bg-linear-to-r from-blue-900 via-transparent to-transparent',
       buttonText: 'Start Planning Now',
-      buttonLink: '/planning',
+      buttonLink: '/contact',
     }
   ];
 
@@ -162,7 +162,7 @@ const Hero = () => {
                 </motion.button>
               </Link>
 
-              <Link href="/consultation">
+              <Link href="/contact">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}

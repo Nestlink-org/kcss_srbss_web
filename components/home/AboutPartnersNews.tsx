@@ -191,12 +191,9 @@ const AboutPartnersNews = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-linear-to-r from-blue-600 to-blue-700 mb-4">
-              <Users className="w-5 h-5 text-white" />
-              <span className="text-white font-semibold">Our Partners</span>
-            </div>
+        
             <h2 className="text-4xl md:text-5xl font-bold text-blue-950 mb-4">
-            Service Providers and  <span className="text-orange-500">Partners</span>
+            Service Providers
             </h2>
             <p className="text-xl text-blue-700/80 max-w-3xl mx-auto">
               We collaborate with industry leaders to provide you with the best financial solutions
